@@ -31,3 +31,25 @@ Follow this strict chain whenever the user prompt demands a new CRUD logic mappi
 3. Create the Database action methods under a new Service at `src/backend/services`.
 4. Define the UI Pages for this new model inside `src/frontend/pages`.
 5. Map these endpoints up inside the relevant `.routes.ts` file under `src/routes/`.
+
+## Switching Infrastructure / Runtimes
+
+HonoCMS is designed to be highly flexible out of the box (Node.js/Vercel). If the USER requests to switch the deployment infrastructure to Cloudflare Workers or the runtime to Bun, follow these exact modifications:
+
+### 1. Switching to Cloudflare Workers
+- **Remove** `@hono/node-server` from dependencies.
+- **Modify** `src/index.ts`. Delete the `serve()` execution logic. Just `export default app;`.
+- **Add** a `wrangler.toml` file at the root.
+- Use `wrangler dev` instead of `tsx`.
+- **Note on Database:** SQLite file (`local.db`) cannot be used safely in edge workers. The AI must enforce switching to Turso (HTTP connection) via LibSQL for Cloudflare deployments.
+
+### 2. Switching to Bun
+- **Modify** `package.json` scripts to strictly use `bun run src/index.ts` instead of `tsx`.
+- **Modify** `src/index.ts`. Remove `@hono/node-server` and replace with Bun's native execution:
+  ```typescript
+  export default {
+    port: process.env.PORT || 3000,
+    fetch: app.fetch
+  }
+  ```
+- **Dependencies**: No new adapters needed. Bun native works directly with Hono standard interfaces.

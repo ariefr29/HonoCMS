@@ -101,5 +101,19 @@ Lalu hubungkan dengan file route di `src/routes/`. Bila page untuk public daftar
 ### Tambah Middleware
 Logic tambahan seperti tracking dll letakkan pada file function di `src/backend/middleware/` dan sisipkan (use) pada routes mana yang akan diberikan middlewae tersebut.
 
+## 🤖 Development dengan Agentic AI
+
+Karena boilerplate ini sangat terstruktur, sangat disarankan menggunakan **Agentic AI** (misal: fitur Composer di AI IDE, Claude, dll) untuk mengembangkan fitur dengan cepat. 
+
+**Prompt Wajib Saat Pertama Kali Mulai Sesi:**
+Gunakan prompt berikut di awal percakapan dengan AI kamu:
+
+> "Halo, kita akan mengembangkan fitur untuk aplikasi HonoCMS ini. Sebelum melakukan apapun atau menulis kode baru, **wajib baca panduan dan aturan arsitektur di `.agents/AGENTS.md` dan `.agents/rules.md`.** Jika kamu sudah paham struktur project ini, tolong buatkan fitur [NAMA_FITUR_KAMU]."
+
+Dengan prompt ini, AI akan otomatis mengerti cara membuat tabel database, membuat service logic, membuat halaman JSX, dan meregistrasikan rutenya tanpa merusak file yang sudah ada.
+
+contoh prompt start swithc infrastruktur atau runtime:
+> Tolong ingat baca panduan .agents. Oh iya sekalian ganti dari vercel ke Bun runtimenya ya
+
 ---
 _A boilerplate crafted for speed by Devlogor Agent._
