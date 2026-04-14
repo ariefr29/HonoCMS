@@ -5,13 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.1] 
+## [0.1.1]
 
 ### Added
-- **Form Validation**: Integrated `zod`, `@hono/zod-validator`. Added Zod Schema derivation via `drizzle-zod`.
-- **Utilities**: Added `dayjs` for flexible time formatting over the standard Date API, and `clsx` for conditional CSS class joining in JSX templates.
-- **Route Enhancements**: Replaced standard Hono `c.req.parseBody()` on the auth login POST route with the `zValidator('form', schema)` middleware for clean abstraction.
-- **Rule Adjustments**: Extended `AGENTS.md` to feed contexts involving Zod.
+- **CSS Framework**: Migrated to **Tailwind CSS v4** using the new `@tailwindcss/cli`.
+- **UI Redesign**: 
+  - Admin Dashboard overhauled with a professional "WordPress-style" look (Dark sidebar, clean white cards).
+  - Public interface updated with a modern hero section and sleek navigation.
+- **Utility Layer**: Added `src/lib/utils.ts` featuring the `cn()` helper (combining `clsx` and `tailwind-merge`) for robust class management.
+- **Form Validation**: Integrated `zod`, `@hono/zod-validator`, and added automatic schema generation via `drizzle-zod`.
+- **Formatting**: Integrated `dayjs` for flexible server-side date manipulation.
+- **Agent Intelligence**: 
+  - Added strict protocols in `.agents/rules.md` to enforce **Context7 MCP** usage for library research.
+  - Implemented a "Zero Hallucination Policy" for package management.
+
+### Changed
+- **Route Enhancements**: Replaced standard Hono `c.req.parseBody()` with the `zValidator('form', schema)` middleware on Admin Auth routes for cleaner abstraction and type-safety.
+- **Rule Adjustments**: Extended `AGENTS.md` and `rules.md` to feed contexts involving Zod and strict infrastructure switching guides.
+- **Dev Workflow**: Updated `pnpm dev` to run concurrently, watching both the Hono server and Tailwind CLI compiler.
+- **Project Version**: Stabilized at `0.1.1`.
 
 ## [0.1.0] - Initial Release
 

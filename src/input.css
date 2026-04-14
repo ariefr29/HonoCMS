@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  --color-primary-500: #4f46e5;
+  --color-primary-600: #4338ca;
+}
+
+/* Custom wordpress-like admin classes if any */
+@layer components {
+  /* We can leave this empty since we will use mostly utility classes */
+}

@@ -12,8 +12,8 @@ You are working within HonoCMS, a boilerplate server-rendered web application bu
 3. **HTMX:** Lightweight syntax for enabling asynchronous requests on UI interactions (`hx-get`, `hx-post`, `hx-target`). Always prefer swapping HTML partials directly.
 4. **Drizzle ORM:** Schema-first database ORM. Connects natively to LibSQL/Turso in production or SQLite in development mode.
 5. **Zod & @hono/zod-validator:** Core data validator. Use `drizzle-zod` to assert schema models natively. Validate all HTMX forms over `zValidator('form', schema)` inside the routes.
-6. **Day.js & clsx:** Use `dayjs()` for SSR date formatting logic and `clsx()` for conditional styling merges in the JSX.
-7. **Vanilla CSS**: Kept as `style.css` acting based on CSS Variables to build component-like styling tokens locally. No Tailwind required.
+6. **Day.js & clsx:** Use `dayjs()` for SSR date formatting logic and `cn()` (from `src/lib/utils.ts` combining clsx and tailwind-merge) for conditional styling merges in the JSX.
+7. **Tailwind CSS v4**: All styling is driven by utility classes. Avoid creating custom CSS unless doing complex arbitrary `@theme` overrides inside `src/input.css`.
 
 ## Main Architecture Patterns
 

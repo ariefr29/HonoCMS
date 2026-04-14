@@ -11,7 +11,8 @@ Boilerplate / Template dasar yang siap pakai untuk development web app monolith 
   - `development`: Menggunakan lokal SQLite file (`local.db`) — langsung jalan tanpa setup tambahan.
   - `production`: Terkoneksi ke Turso (LibSQL) untuk serverless database.
 - **CMS / Admin Panel**: Auth dan layout dashboard yang terpisah dari halaman user. Auth menggunakan Session-Cookie mechanism (lebih cocok dibanding JWT untuk aplikasi SSR + HTMX).
-- **Vanilla CSS**: Global & utilities CSS yang bersih dan mudah di-extend, no lock-in framework, gampang dicustomisasi total.
+- **Tailwind CSS v4**: Global utilities tersistematisasi langsung menggunakan fitur terbaru `@tailwindcss/cli`, clean & modern.
+- **Utility `cn()`**: Sudah terpasang `clsx` & `tailwind-merge` (`src/lib/utils.ts`) untuk penulisan logic CSS class yang pro & robust.
 
 ## Struktur Direktori Utama
 ```
