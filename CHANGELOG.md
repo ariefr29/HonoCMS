@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] 
+
+### Added
+- **Form Validation**: Integrated `zod`, `@hono/zod-validator`. Added Zod Schema derivation via `drizzle-zod`.
+- **Utilities**: Added `dayjs` for flexible time formatting over the standard Date API, and `clsx` for conditional CSS class joining in JSX templates.
+- **Route Enhancements**: Replaced standard Hono `c.req.parseBody()` on the auth login POST route with the `zValidator('form', schema)` middleware for clean abstraction.
+- **Rule Adjustments**: Extended `AGENTS.md` to feed contexts involving Zod.
+
 ## [0.1.0] - Initial Release
 
 ### Added

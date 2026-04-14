@@ -11,7 +11,9 @@ You are working within HonoCMS, a boilerplate server-rendered web application bu
 2. **Hono JSX:** Embedded React-like TSX files parsed strictly on the server to output pure HTML. Allows componentizing UI views without client-side React.
 3. **HTMX:** Lightweight syntax for enabling asynchronous requests on UI interactions (`hx-get`, `hx-post`, `hx-target`). Always prefer swapping HTML partials directly.
 4. **Drizzle ORM:** Schema-first database ORM. Connects natively to LibSQL/Turso in production or SQLite in development mode.
-5. **Vanilla CSS**: Kept as `style.css` acting based on CSS Variables to build component-like styling tokens locally. No Tailwind required.
+5. **Zod & @hono/zod-validator:** Core data validator. Use `drizzle-zod` to assert schema models natively. Validate all HTMX forms over `zValidator('form', schema)` inside the routes.
+6. **Day.js & clsx:** Use `dayjs()` for SSR date formatting logic and `clsx()` for conditional styling merges in the JSX.
+7. **Vanilla CSS**: Kept as `style.css` acting based on CSS Variables to build component-like styling tokens locally. No Tailwind required.
 
 ## Main Architecture Patterns
 

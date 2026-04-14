@@ -1,5 +1,7 @@
 import { Hono } from 'hono';
 import { setCookie, getCookie } from 'hono/cookie';
+import { zValidator } from '@hono/zod-validator';
+import { z } from 'zod';
 import { requireAuth } from '../backend/middleware/auth';
 import { AuthService } from '../backend/services/auth.service';
 import { LoginPage } from '../frontend/pages/admin/LoginPage';
@@ -19,10 +21,20 @@ adminRoutes.get('/login', (c) => {
     return c.html(<LoginPage error={error} />);
 });
 
-adminRoutes.post('/login', async (c) => {
-    const body = await c.req.parseBody();
-    const email = body.email as string;
-    const password = body.password as string;
+const loginSchema = z.object({
+  email: z.string().email('Format email tidak valid'),
+  password: z.string().min(1, 'Password tidak boleh kosong')
+});
+
+adminRoutes.post('/login', zValidator('form', loginSchema, (result, c) => {
+    if (!result.success) {
+        // Simple error feedback string mapping
+        const errMessage = result.error.issues.map(i => i.message).join('. ');
+        return c.redirect(`/admin/login?error=${encodeURIComponent(errMessage)}`);
+    }
+}), async (c) => {
+    // We get validated and typed data out of the valid payload implicitly via c.req.valid('form')
+    const { email, password } = c.req.valid('form');
 
     const token = await AuthService.login(email, password);
 
