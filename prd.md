@@ -16,7 +16,7 @@ AI Agent wajib mematuhi stack berikut tanpa pengecualian:
 - **Validation:** Zod (Shared between API & UI).
 - **Frontend UI:** Hono JSX (Server-Side Rendering).
 - **Frontend Interactivity:** Alpine.js (Lightweight Client-side).
-- **Styling:** Tailwind CSS (untuk starterkit ini agar dev lebih cepat dan mudah).
+- **Styling:** Tailwind CSS CDN (untuk starterkit ini agar dev lebih cepat dan mudah).
 - **Project Tooling:** Wrangler CLI & Vite.
 
 ---
@@ -53,7 +53,7 @@ Final Project Blueprint (Root Context):
 ├── AGENTS.md           # Rules of Engagement
 ├── wrangler.toml       # Cloudflare Bindings (D1, R2, KV config)
 ├── drizzle.config.ts   # Database Migration settings
-├── package.json        # Dependencies (Hono, Drizzle, Zod, Tailwind)
+├── package.json        # Dependencies (Hono, Drizzle, Zod)
 ├── tsconfig.json       # TypeScript configuration (Edge-compatible)
 └── vite.config.ts      # Build tool for Cloudflare Pages
 ```
@@ -94,7 +94,7 @@ Instruksikan Agent untuk membuat schema berikut:
 2.  **Infrastructure:** Setup Drizzle dengan driver D1.
 3.  **Core Layer:** Buat Zod schemas dan Repository dasar untuk CRUD `items`.
 4.  **Middleware:** Buat Zod validator middleware dan Auth middleware.
-5.  **UI Setup:** Implementasikan `renderer.tsx` dan Layout dasar menggunakan Tailwind CSS.
+5.  **UI Setup:** Implementasikan `renderer.tsx` dan Layout dasar menggunakan Tailwind CSS (CDN).
 6.  **Feature Wiring:** Buat satu alur lengkap (Create Item dari Admin Panel -> Tampil di Landing Page).
 
 ---

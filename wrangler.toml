@@ -1,0 +1,14 @@
+name = "hono-cms"
+compatibility_date = "2025-05-01"
+pages_build_output_dir = "dist"
+
+# Cloudflare D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "hono-cms-db"
+database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" # Replace with actual ID after `wrangler d1 create hono-cms-db`
+
+# Cloudflare R2 Bucket
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "hono-cms-bucket" # Replace with actual bucket after `wrangler r2 bucket create hono-cms-bucket`

@@ -35,3 +35,7 @@ You are an expert Fullstack Engineer specializing in Hono, Cloudflare Pages, and
 
 ## 5. Interaction (Alpine.js)
 - Keep client-side logic minimal. Use Alpine.js directly in JSX for small interactions. For complex logic, reference scripts in `src/web/scripts`.
+
+## 6. Documentation
+- Always update the relevant documentation files when making changes to the codebase.
+- Keep documentation files up-to-date with the latest changes.
