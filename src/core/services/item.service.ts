@@ -13,28 +13,37 @@ const generateId = (): string => {
   return `${timestamp}${randomPart}`.slice(0, 26)
 }
 
-/** Generate a URL-friendly slug from a title */
-const generateSlug = (title: string): string => {
-  const base = title
+/** Generate a URL-friendly slug from a title and ensure uniqueness */
+const generateUniqueSlug = async (db: Database, title: string): Promise<string> => {
+  const baseSlug = title
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, '')
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '')
-  // Append a short random suffix to ensure uniqueness
-  const suffix = Array.from(crypto.getRandomValues(new Uint8Array(3)))
-    .map((b) => b.toString(36))
-    .join('')
-  return `${base}-${suffix}`
+
+  let slug = baseSlug
+  let counter = 1
+
+  // Check database for existing slug and increment until unique
+  while (true) {
+    const existing = await ItemRepo.findBySlug(db, slug)
+    if (!existing) break
+    slug = `${baseSlug}-${counter}`
+    counter++
+  }
+
+  return slug
 }
 
 // ─── Item Business Logic ────────────────────────────────────────
 
-/** Create a new item with auto-generated ID and slug */
+/** Create a new item with auto-generated ID and smart unique slug */
 export const createItem = async (db: Database, data: InsertItemInput, userId: number) => {
+  const slug = await generateUniqueSlug(db, data.title)
   return ItemRepo.create(db, {
     id: generateId(),
-    slug: generateSlug(data.title),
+    slug,
     type: data.type,
     title: data.title,
     content: data.content,
