@@ -26,8 +26,8 @@ export const renderer = jsxRenderer(
           {/* Alpine.js CDN */}
           <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
           {/* Custom Tailwind Config */}
-          <script>{`
-            tailwind.config = {
+          <script dangerouslySetInnerHTML={{ __html: `
+            window.tailwind.config = {
               darkMode: 'class',
               theme: {
                 extend: {
@@ -38,12 +38,12 @@ export const renderer = jsxRenderer(
                 }
               }
             }
-          `}</script>
+          ` }} />
           {/* Global Styles */}
-          <style>{`
-            body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+          <style dangerouslySetInnerHTML={{ __html: `
             @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-          `}</style>
+            body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+          ` }} />
         </head>
         <body class="bg-surface-50 text-slate-800 min-h-screen antialiased">
           {children}
