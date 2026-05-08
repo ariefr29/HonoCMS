@@ -6,7 +6,8 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "hono-cms-db"
-database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" # Replace with actual ID after `wrangler d1 create hono-cms-db`
+database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+migrations_dir = "drizzle" # Replace with actual ID after `wrangler d1 create hono-cms-db`
 
 # Cloudflare R2 Bucket
 [[r2_buckets]]

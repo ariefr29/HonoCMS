@@ -2,6 +2,7 @@ onlyBuiltDependencies:
   - ','
   - a
   - b
+  - better-sqlite3
   - d
   - e
   - esbuild
